@@ -12,22 +12,22 @@ type Akun struct {
 
 type DataAkun [NMAX]Akun
 
-func tambahAkun(A *DataAkun,n *int) {
+func tambahAkun(A *DataAkun, n *int) {
 	fmt.Println("========================================")
 	fmt.Println("           TAMBAH AKUN")
 	fmt.Println("========================================")
 	fmt.Println()
 	
-t
+
 	fmt.Print("Nama layanan : ")
 	fmt.Scan(&A[*n].layanan)
 
-	fmt.Print("Username : ")
+	fmt.Print("Username     : ")
 	fmt.Scan(&A[*n].username)
 	fmt.Println()
     fmt.Println("Password harus berisi minimal 8 karakter!")
 	for {
-		fmt.Print("Password : ")
+		fmt.Print("Password     : ")
 		fmt.Scan(&A[*n].password)
 
 		if len(A[*n].password) >= 8 {
@@ -36,6 +36,7 @@ t
 
 		fmt.Println("Password harus berisi minimal 8 karakter!")
 	}
+
 	(*n)++
 	fmt.Println("Akun berhasil ditambahkan")
 }
@@ -51,6 +52,7 @@ func tampilkanSemua(A DataAkun, n int) {
 
 	if kategori == 2 {
 
+		// Insertion Sort berdasarkan layanan
 		for pass = 1; pass < n; pass++ {
 			temp = A[pass]
 			i = pass - 1
@@ -64,6 +66,8 @@ func tampilkanSemua(A DataAkun, n int) {
 		}
 
 	} else if kategori == 3 {
+
+		// Selection Sort berdasarkan username
 		for pass = 0; pass < n-1; pass++ {
 			idx = pass
 
@@ -96,6 +100,51 @@ func tampilkanSemua(A DataAkun, n int) {
 		fmt.Println("----------------------------------------")
 	}
 }
+
+func cariAkun(A DataAkun, n int) {
+	var cari string
+	var kiri,kanan,mid,pass,idx,i int
+	var temp Akun
+
+	for pass = 0; pass < n-1; pass++ {
+		idx = pass
+
+		for i = pass + 1; i < n; i++ {
+			if A[i].layanan < A[idx].layanan {
+				idx = i
+			}
+		}
+
+		temp = A[pass]
+		A[pass] = A[idx]
+		A[idx] = temp
+	}
+
+	fmt.Print("Masukkan nama layanan: ")
+	fmt.Scan(&cari)
+
+	kiri = 0
+	kanan = n - 1
+
+	for kiri <= kanan {
+		mid = (kiri + kanan) / 2
+
+		if A[mid].layanan == cari {
+			fmt.Println("Data ditemukan")
+			fmt.Println("Layanan :", A[mid].layanan)
+			fmt.Println("Username:", A[mid].username)
+			fmt.Println("Password:", A[mid].password)
+			return
+		} else if A[mid].layanan < cari {
+			kiri = mid + 1
+		} else {
+			kanan = mid - 1
+		}
+	}
+
+	fmt.Println("Data tidak ditemukan")
+}
+
 func ubahPassword(A *DataAkun, n int) {
 	var cari, baru string
 	var ketemu, valid bool
@@ -138,9 +187,9 @@ func ubahPassword(A *DataAkun, n int) {
 }
 func main() {
 	var data DataAkun
-	var jumlahAkun, pilih int
+	var n, pilih int
 
-	jumlahAkun = 0
+	n = 0
 
 	for pilih != 6 {
 		fmt.Println()
@@ -159,15 +208,15 @@ func main() {
 
 		switch pilih {
 		case 1:
-       		tambahAkun(&data, &n)
+			tambahAkun(&data, &n)
 		case 2:
-			
+			cariAkun(data, n)
 		case 3:
-		    ubahPassword(&data, n)
+			ubahPassword(&data, n)
 		case 4:
-		    tampilkanSemua(data, n)
+			tampilkanSemua(data, n)
 		case 5:
-		
+			hapusAkun(&data, &n)
 		case 6:
 			fmt.Println("Terima kasih telah menggunakan program")
 		}
