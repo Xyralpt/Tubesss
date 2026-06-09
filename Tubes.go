@@ -52,7 +52,6 @@ func tampilkanSemua(A DataAkun, n int) {
 
 	if kategori == 2 {
 
-		// Insertion Sort berdasarkan layanan
 		for pass = 1; pass < n; pass++ {
 			temp = A[pass]
 			i = pass - 1
@@ -67,7 +66,6 @@ func tampilkanSemua(A DataAkun, n int) {
 
 	} else if kategori == 3 {
 
-		// Selection Sort berdasarkan username
 		for pass = 0; pass < n-1; pass++ {
 			idx = pass
 
